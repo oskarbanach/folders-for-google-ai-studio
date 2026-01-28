@@ -1,0 +1,440 @@
+/* content.css - Styles for Folders for AI Studio */
+
+/* ===== Panel Container ===== */
+#aso-panel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10000;
+  background: linear-gradient(135deg, #0a0a14 0%, #0d1025 30%, #111633 60%, #1a1f4e 85%, #1e2563 100%);
+  box-shadow: 0 4px 30px rgba(30, 37, 99, 0.4);
+  font-family: 'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== Header ===== */
+.aso-header {
+  display: flex;
+  flex-direction: column;
+  padding-top: 26px;
+  padding-right: 26px;
+  padding-bottom: 46px;
+  padding-left: 26px;
+  gap: 46px;
+}
+
+.aso-header-top {
+  display: flex;
+  justify-content: flex-end;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding-right: 20px;
+}
+
+.aso-header-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.aso-header-folders {
+  display: flex;
+  justify-content: center;
+}
+
+.aso-folders {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* ===== Folder Tabs ===== */
+/* ===== Folder Tabs ===== */
+/* ===== Folder Tabs ===== */
+.aso-folder-tab {
+  position: relative;
+  /* Needed for pseudo-element positioning */
+  padding: 0 24px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+
+  border-radius: 12px;
+  border: 1px solid transparent;
+  /* Reserve space */
+  background: rgba(10, 10, 20, 0.6);
+  background-clip: padding-box;
+  color: #a5b4fc;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  /* Neon glow for inactive state (using requested colors) */
+  box-shadow: 0 0 8px rgba(88, 171, 226, 0.1), 0 0 4px rgba(141, 31, 188, 0.1);
+}
+
+/* Gradient Frame for Inactive Tab */
+.aso-folder-tab::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  /* Thicker border (1.5px) */
+  border-radius: 12px;
+  padding: 1.5px;
+  /* Thickness of the border */
+  /* User requested specific colors: #58ABE2 (Light Blue) -> #8D1FBC (Purple) */
+  background: linear-gradient(135deg, #58ABE2, #8D1FBC);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.aso-folder-tab:hover {
+  background: rgba(99, 102, 241, 0.2);
+  /* Enhanced glow on hover */
+  box-shadow: 0 0 16px rgba(141, 31, 188, 0.4), 0 0 6px rgba(88, 171, 226, 0.3);
+}
+
+.aso-folder-tab.active {
+  /* Matching gradient for active state */
+  background: linear-gradient(135deg, #58ABE2 0%, #8D1FBC 100%);
+  border-color: transparent;
+  background-clip: border-box;
+  /* Fill the border area */
+  background-origin: border-box;
+  color: white;
+  font-weight: 500;
+  /* Stronger neon glow for active state */
+  box-shadow: 0 0 20px rgba(141, 31, 188, 0.5), 0 0 8px rgba(88, 171, 226, 0.4);
+}
+
+/* Hide the inactive gradient frame when active */
+.aso-folder-tab.active::before {
+  display: none;
+}
+
+.aso-folder-add {
+  font-size: 26px;
+  font-weight: 400;
+  color: #a5b4fc;
+  /* Height and display handled by .aso-folder-tab */
+}
+
+/* ===== Buttons ===== */
+.aso-btn {
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: #e0e0e0;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.aso-btn-new {
+  padding: 10px 20px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(99, 102, 241, 0.5);
+  color: #a0a0a0;
+}
+
+.aso-btn-new:hover {
+  border-color: rgba(129, 140, 248, 0.8);
+  color: #a5b4fc;
+  background: rgba(99, 102, 241, 0.15);
+}
+
+.aso-btn-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #a5b4fc;
+}
+
+.aso-btn-icon:hover {
+  background: rgba(99, 102, 241, 0.2);
+  color: #e0e0e0;
+}
+
+/* ===== Conversation List ===== */
+.aso-conversations {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.aso-conversation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  background: rgba(10, 10, 20, 0.7);
+  border: 1.5px solid rgba(99, 102, 241, 0.3);
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.aso-conversation:hover {
+  background: rgba(26, 31, 78, 0.6);
+  border-color: rgba(129, 140, 248, 0.5);
+  box-shadow: 0 0 12px rgba(99, 102, 241, 0.25);
+}
+
+.aso-conv-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.aso-conv-title {
+  color: #ffffff !important;
+  text-decoration: none !important;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.aso-conv-title:hover {
+  color: #a5b4fc;
+  text-decoration: underline;
+}
+
+.aso-conv-date {
+  color: #9ca3af;
+  font-size: 13px;
+}
+
+.aso-conv-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ===== Folder Select Dropdown ===== */
+.aso-folder-select {
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(99, 102, 241, 0.4);
+  background: rgba(10, 10, 20, 0.8);
+  color: #a5b4fc;
+  font-size: 13px;
+  cursor: pointer;
+  min-width: 130px;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='%23a5b4fc'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 36px;
+}
+
+.aso-folder-select:hover {
+  border-color: rgba(129, 140, 248, 0.6);
+}
+
+.aso-folder-select:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 8px rgba(99, 102, 241, 0.4);
+}
+
+/* ===== Empty State ===== */
+.aso-empty {
+  text-align: center;
+  padding: 40px 20px;
+  color: #9ca3af;
+  font-size: 14px;
+}
+
+/* ===== Modal ===== */
+#aso-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10001;
+}
+
+.aso-modal {
+  position: relative;
+  /* Needed for pseudo-element positioning */
+  background: linear-gradient(135deg, #0a0a14 0%, #111633 100%);
+  border-radius: 16px;
+  /* Remove old solid border */
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  /* Ensure bg doesn't bleed */
+  min-width: 320px;
+  max-width: 400px;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  /* Updated Glow: Mix of Blue (#58ABE2) and Purple (#8D1FBC) + deep shadow */
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7),
+    0 0 30px rgba(141, 31, 188, 0.4),
+    0 0 10px rgba(88, 171, 226, 0.3);
+}
+
+/* Gradient Frame for Modal (Matches Buttons) */
+.aso-modal::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  /* 1.5px border thickness */
+  border-radius: 16px;
+  padding: 1.5px;
+  background: linear-gradient(135deg, #58ABE2, #8D1FBC);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: -1;
+  /* Ensure it stays behind content if needed, though mask handles it */
+}
+
+.aso-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.aso-modal-section {
+  padding: 16px 24px;
+}
+
+/* Divider removed */
+
+/* ===== Radio Buttons ===== */
+.aso-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.aso-radio {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #e0e0e0;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.aso-radio input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #6366f1;
+  cursor: pointer;
+}
+
+/* ===== Folder List in Modal ===== */
+.aso-folder-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  max-height: 50vh;
+  overflow-y: auto;
+}
+
+.aso-folder-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  background: rgba(26, 31, 78, 0.4);
+  border: 1.5px solid rgba(99, 102, 241, 0.25);
+  border-radius: 10px;
+  color: #e0e0e0;
+  font-size: 14px;
+}
+
+.aso-folder-name {
+  cursor: pointer;
+  flex: 1;
+  transition: color 0.2s ease;
+}
+
+.aso-folder-name:hover {
+  color: #a5b4fc;
+}
+
+.aso-btn-delete {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f87171;
+  font-size: 14px;
+}
+
+.aso-btn-delete:hover {
+  background: rgba(248, 113, 113, 0.2);
+}
+
+/* ===== Scrollbar ===== */
+.aso-conversations::-webkit-scrollbar,
+.aso-folder-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.aso-conversations::-webkit-scrollbar-track,
+.aso-folder-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.aso-conversations::-webkit-scrollbar-thumb,
+.aso-folder-list::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.3);
+  border-radius: 4px;
+}
+
+.aso-conversations::-webkit-scrollbar-thumb:hover,
+.aso-folder-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.5);
+}
+
+/* Panel covers full screen, no need to push body content */
